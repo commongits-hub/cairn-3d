@@ -497,9 +497,10 @@ aside [aria-pressed=true]{background:#56442ed6;color:var(--gold)}
 @media(max-width:760px),(max-height:620px){#rotator{--hit:48px}}
 @media(max-height:500px),(max-width:359px){#rotator{--hit:42px}}
 @media(max-width:700px) and (min-height:501px){
- [data-grip=raised] :is(aside,#undo){top:max(calc(var(--top) + 47px),15vh)}
- [data-grip=raised] #undo span,[data-grip=raised] #top span{display:none}
- [data-grip=raised] :is(#undo,#top){width:var(--tool);padding:0}
+ /* Keep the side tools clear of the upper handles after lowering and zooming. */
+ [data-stage=held] :is(aside,#undo){top:calc(var(--top) + 47px)}
+ [data-stage=held] #undo span,[data-stage=held] #top span{display:none}
+ [data-stage=held] :is(#undo,#top){width:var(--tool);padding:0}
 }
 @media(prefers-reduced-motion:no-preference){
  #rotator{animation:turnIn .18s ease-out}
